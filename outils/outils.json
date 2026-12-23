@@ -22,7 +22,7 @@
   "liens": [["Découvrir la méthode", "https://github.com/SandrineAnne/Construire-base-Grist-avec-un-LLM"]],
   "fichier": "https://github.com/SandrineAnne/Construire-base-Grist-avec-un-LLM/blob/main/docs/demonstrations.md", "libelleFichier": "Essayer une base", "poids": "dix au choix",
   "note": "La méthode se lit sur GitHub. L’assistant travaille sur des données inventées : les vraies ne lui sont jamais montrées.",
-  "code": "Construire-base-Grist-avec-un-LLM"},
+  "film": "/films/grist.html", "duree": "2 min 57", "code": "Construire-base-Grist-avec-un-LLM"},
  {"id": "cycle-budgetaire", "court": "Cycle budgétaire", "heure": "14 h", "ciel": "plein", "objet": "cafe",
   "moment": "« Au fait, on en est où du budget ? »",
   "ressenti": "On répond tout de suite. Et le café est encore chaud.",

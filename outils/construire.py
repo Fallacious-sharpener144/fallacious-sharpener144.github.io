@@ -110,3 +110,38 @@ page = f'''<!DOCTYPE html>
 </html>
 '''
 (RACINE / 'index.html').write_text(page, 'utf-8'); print('index.html', len(page) // 1024, 'Ko')
+
+# Une page par film : le film, ses boutons, et le même contenu en texte. Pour en ajouter un : films/<id>.mp4, films/<id>.webp et quelques lignes dans films.json.
+css_film = (ICI / 'film.css').read_text('utf-8')
+for f in json.loads((ICI / 'films.json').read_text('utf-8')):
+    o = next(x for x in O if x['id'] == f['outil']); mo = round((RACINE / f'films/{f["id"]}.mp4').stat().st_size / 1e6)
+    boutons = ''.join(f'<a class="bouton{" plein" if i == 0 else ""}" href="{u}">{E(n)}</a>' for i, (n, u) in enumerate(o.get('liens') or [('Ouvrir l’outil', o['ouvrir'])]))
+    if o.get('fichier') and not o.get('enregistrer'): boutons += f'<a class="bouton" href="{o["fichier"]}">{E(o.get("libelleFichier", "Télécharger"))}</a>'
+    (RACINE / f'films/{f["id"]}.html').write_text(f'''<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; font-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le film : {E(f["titre"])}</title>
+<meta name="description" content="{E(o["sert"])} Un film de {E(o["duree"])}.">
+<meta property="og:title" content="{E(f["titre"])} : le film"><meta property="og:description" content="{E(o["sert"])}"><meta property="og:type" content="video.other"><meta property="og:url" content="https://sandrineanne.github.io/films/{f["id"]}.html"><meta property="og:image" content="https://sandrineanne.github.io/films/{f["id"]}.webp">
+<link rel="icon" href="../images/icone.png">
+<!-- Page fabriquée par outils/construire.py : ne pas modifier à la main. -->
+<style>
+{css_film}</style>
+</head>
+<body>
+<main>
+<a class="retour" href="../#{o["id"]}">Retour à la journée</a>
+<h1>{E(f["titre"])}</h1>
+<p class="duree">Le film, en {E(o["duree"])}. Tout se comprend aussi sans le son.</p>
+<video controls preload="metadata" playsinline poster="{f["id"]}.webp" width="1280" height="720" aria-label="Le film : {E(f["titre"])}, {E(o["duree"])}"><source src="{f["id"]}.mp4" type="video/mp4"><a href="{f["id"]}.mp4">Télécharger le film</a></video>
+<div class="gestes">{boutons}<a class="bouton" href="{f["id"]}.mp4" download>Télécharger le film&nbsp;<small>({mo} Mo)</small></a></div>
+<details><summary>Lire le film en texte</summary><ol>
+{"".join(f"<li><b>{E(a)}.</b> {E(b)}</li>" for a, b in f["texte"])}
+</ol></details>
+</main>
+</body>
+</html>
+''', 'utf-8'); print(f'films/{f["id"]}.html')
