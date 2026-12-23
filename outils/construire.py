@@ -20,6 +20,8 @@ def gestes(o):
     if o.get('fichier'):
         d = f' download="{o["enregistrer"]}"' if o.get('enregistrer') else ''
         s += f'<a class="bouton" href="{o["fichier"]}"{d}>{E(o.get("libelleFichier", "Télécharger"))}<span class="cache"> {E(o["nom"])}</span> <small>({E(o["poids"])})</small></a>'
+    if o.get('film'):
+        s += f'<a class="bouton" href="{o["film"]}">Voir le film<span class="cache"> {E(o["nom"])}</span> <small>({E(o["duree"])})</small></a>'
     if o.get('departements'):
         opts = ''.join(f'<option value="{f}">{E(n)}</option>' for f, n in DEPS)
         base = o['ouvrir'] + 'departements/'
