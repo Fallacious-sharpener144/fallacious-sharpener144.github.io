@@ -20,7 +20,7 @@
   "nom": "Cycle budgétaire", "sert": "Voir s’il reste de quoi dépenser, préparer le budget suivant et le dossier du conseil. En ligne, les comptes officiels de chaque commune sont déjà là.",
   "image": "cycle-budgetaire.webp", "alt": "Une commune inventée : « Oui, le budget tient », et quatre vases plus ou moins remplis d’eau, un par chapitre.",
   "ouvrir": "/cycle-budgetaire/", "fichier": "/cycle-budgetaire/index.html", "enregistrer": "Cycle-budgetaire.html", "poids": "2,4 Mo",
-  "note": "Le fichier téléchargé fonctionne sans internet, mais sans ces comptes officiels.",
+  "note": "100 % local : rien de ce qui est saisi ne quitte l’ordinateur. Le fichier téléchargé marche sans internet. Pour y mettre aussi les comptes officiels : choisir la commune en ligne, puis « Plus » et « Garder une copie hors ligne ».",
   "code": "cycle-budgetaire"},
  {"id": "plf-2027", "heure": "16 h", "ciel": "orage", "objet": "parapluie",
   "moment": "Le budget de l’État arrive. Et ici, ça change quoi ?",
