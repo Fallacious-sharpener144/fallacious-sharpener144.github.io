@@ -9,8 +9,8 @@
 | Dans la journée | L'outil | Ouvrir |
 |---|---|---|
 | **8 h 30.** Le toit de l'école fuit | Achat juste | [Ouvrir](https://sandrineanne.github.io/achat-juste-et-dans-les-regles/) · [Voir le film](https://sandrineanne.github.io/achat-juste-et-dans-les-regles/decouvrir.html#film) |
-| **10 h 15.** Une question tombe au guichet | L'assistant des secrétaires de mairie | [Ouvrir](https://sandrineanne.github.io/Assistant-des-secretaires-de-mairies/) |
-| **11 h 30.** Trois versions du même tableau Excel | Une base Grist, avec l'IA | [Découvrir la méthode](https://github.com/SandrineAnne/Construire-base-Grist-avec-un-LLM) · [Essayer une base](https://github.com/SandrineAnne/Construire-base-Grist-avec-un-LLM/blob/main/docs/demonstrations.md) |
+| **10 h 15.** Une question tombe au guichet | L'assistant des secrétaires de mairie | [Ouvrir](https://sandrineanne.github.io/Assistant-des-secretaires-de-mairies/) · [Voir le film](https://sandrineanne.github.io/Assistant-des-secretaires-de-mairies/video/installer-l-assistant.mp4) |
+| **11 h 30.** Trois versions du planning | Une base Grist, avec l'IA | [Découvrir la méthode](https://github.com/SandrineAnne/Construire-base-Grist-avec-un-LLM) · [Essayer une base](https://github.com/SandrineAnne/Construire-base-Grist-avec-un-LLM/blob/main/docs/demonstrations.md) |
 | **14 h.** On en est où du budget ? | Cycle budgétaire | [Ouvrir](https://sandrineanne.github.io/cycle-budgetaire/) |
 | **16 h.** Le budget de l'État arrive | Du PLF 2027 au BP 2027 | [Ouvrir](https://sandrineanne.github.io/Du-PLF-2027-au-BP-2027/) |
 | **18 h.** Réunion du centre d'action sociale | L'analyse des besoins sociaux | [Ouvrir](https://sandrineanne.github.io/Analyse-besoins-sociaux-autonome/) |
