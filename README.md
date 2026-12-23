@@ -4,7 +4,7 @@
 
 ### [➜ Ouvrir la page des outils](https://sandrineanne.github.io/)
 
-**Une seule adresse pour tous les outils.** Un clic les ouvre dans le navigateur. Il n'y a rien à installer.
+**Une seule adresse pour tous les outils.** Un clic les ouvre dans le navigateur.
 
 | Dans la journée | L'outil | Ouvrir |
 |---|---|---|
@@ -13,7 +13,7 @@
 | **14 h.** On en est où du budget ? | Cycle budgétaire | [Ouvrir](https://sandrineanne.github.io/cycle-budgetaire/) |
 | **16 h.** Le budget de l'État arrive | Du PLF 2027 au BP 2027 | [Ouvrir](https://sandrineanne.github.io/Du-PLF-2027-au-BP-2027/) |
 | **18 h.** Réunion du centre d'action sociale | L'analyse des besoins sociaux | [Ouvrir](https://sandrineanne.github.io/Analyse-besoins-sociaux-autonome/) |
-| **22 h.** Une famille hésite à venir | Vivre dans un territoire | [Les Loges](https://sandrineanne.github.io/vivre-dans-les-loges/) · [Pays Giennois](https://sandrineanne.github.io/vivre-pays-giennois/) (démonstrations non officielles) |
+| **22 h.** Une famille hésite à venir | Vivre dans un territoire | [Ouvrir](https://sandrineanne.github.io/vivre-dans-les-loges/) (les Loges, démonstration non officielle) |
 
 ## Des premières versions
 
