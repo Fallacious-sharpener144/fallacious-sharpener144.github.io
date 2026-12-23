@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; font-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le film : Une base Grist, avec l’IA</title>
+<meta name="description" content="Remplacer un tableau Excel partagé par une base simple, avec son guichet unique. Un assistant IA aide à la construire. Un film de 2 min 57.">
+<meta property="og:title" content="Une base Grist, avec l’IA : le film"><meta property="og:description" content="Remplacer un tableau Excel partagé par une base simple, avec son guichet unique. Un assistant IA aide à la construire."><meta property="og:type" content="video.other"><meta property="og:url" content="https://sandrineanne.github.io/films/grist.html"><meta property="og:image" content="https://sandrineanne.github.io/films/grist.webp">
+<link rel="icon" href="../images/icone.png">
+<!-- Page fabriquée par outils/construire.py : ne pas modifier à la main. -->
+<style>
+@font-face { font-family:"Young Serif"; src:url(../polices/young-serif.woff2) format("woff2"); font-display:swap }
+@font-face { font-family:Figtree; src:url(../polices/figtree.woff2) format("woff2"); font-weight:300 900; font-display:swap }
+* { box-sizing:border-box } html { -webkit-text-size-adjust:100% }
+body { margin:0; font:400 1.125rem/1.55 Figtree, system-ui, sans-serif; color:#fff; background:#12143c }
+main { width:min(1120px, 100% - 40px); margin:0 auto; padding:clamp(20px, 3.4vw, 40px) 0 64px }
+h1 { font:400 clamp(2rem, 4.4vw, 3.3rem)/1.1 "Young Serif", Georgia, serif; letter-spacing:-.012em; text-wrap:balance; margin:22px 0 0 } p { margin:0 } a { color:inherit; text-underline-offset:5px } :focus-visible { outline:4px solid #ffd95a; outline-offset:4px; border-radius:6px }
+.retour { display:inline-flex; align-items:center; min-height:44px; font-weight:600 } .duree { margin-top:8px; color:#dfe2f5 }
+video { display:block; width:100%; height:auto; aspect-ratio:16 / 9; margin-top:24px; border-radius:16px; background:#0b0c28; box-shadow:0 30px 60px -20px rgb(0 0 0 / .6) }
+.gestes { display:flex; flex-wrap:wrap; gap:12px; margin-top:26px }
+.bouton { display:inline-flex; align-items:center; min-height:54px; padding:10px 24px; border-radius:12px; border:2px solid #fff; font-weight:700; line-height:1.25; text-decoration:none } .bouton.plein { background:#ffd95a; border-color:#ffd95a; color:#12143c } .bouton:hover { text-decoration:underline; text-decoration-thickness:2px }
+details { margin-top:34px; border-top:1px solid rgb(255 255 255 / .28); padding-top:8px } summary { cursor:pointer; font-weight:700; font-size:1.2rem; padding:12px 0 } details li { margin-top:12px; max-width:72ch } details li b { font-weight:700 }
+@media (max-width:480px) { .bouton { width:100%; justify-content:center; text-align:center } video { border-radius:10px } }
+</style>
+</head>
+<body>
+<main>
+<a class="retour" href="../#grist-ia">Retour à la journée</a>
+<h1>Une base Grist, avec l’IA</h1>
+<p class="duree">Le film, en 2 min 57. Tout se comprend aussi sans le son.</p>
+<video controls preload="metadata" playsinline poster="grist.webp" width="1280" height="720" aria-label="Le film : Une base Grist, avec l’IA, 2 min 57"><source src="grist.mp4" type="video/mp4"><a href="grist.mp4">Télécharger le film</a></video>
+<div class="gestes"><a class="bouton plein" href="https://github.com/SandrineAnne/Construire-base-Grist-avec-un-LLM">Découvrir la méthode</a><a class="bouton" href="https://github.com/SandrineAnne/Construire-base-Grist-avec-un-LLM/blob/main/docs/demonstrations.md">Essayer une base</a><a class="bouton" href="grist.mp4" download>Télécharger le film&nbsp;<small>(25 Mo)</small></a></div>
+<details><summary>Lire le film en texte</summary><ol>
+<li><b>Trois plannings.</b> Trois tableurs se contredisent. Lundi, l’Agent 02 est en congé, ou présent, ou on ne sait pas. Lequel est le bon ?</li><li><b>Au bureau.</b> « Il faut l’ouvrir chacun son tour. » « Le code couleur, une seule collègue le connaît. » « Je découvre les retards quand on me téléphone. »</li><li><b>On raconte ce qu’on suit.</b> À un assistant IA, avec ses mots : « On suit les congés de 18 agents, dans trois équipes. À l’accueil, il faut toujours quatre personnes. » Il questionne, puis propose. Rien ne se construit sans accord.</li><li><b>Les vraies données restent ici.</b> Elles ne sont jamais montrées à l’assistant. Il travaille sur de l’inventé : Agent 01, Agent 02. On essaie, on corrige, on recommence.</li><li><b>Les tableaux se parlent.</b> Un nom s’écrit une fois, puis se choisit dans une liste. Grist est un logiciel libre, qui ressemble à un tableur.</li><li><b>Un seul planning, pour tous.</b> Une ligne par agent, une couleur par situation. En rouge, un jour avec 3 présents à l’accueil : il en faut 4.</li><li><b>Poser des jours, en trois temps.</b> Qui ? Quels jours ? Quoi ? Le solde s’affiche avant d’enregistrer : 36 jours de droits, 28 posés, 8 qui restent.</li><li><b>Le guichet unique.</b> On cherche, on voit ce qui presse, on clique sur ce qu’on veut faire. L’exemple montre un suivi de bâtiments inventés, et le bouton « Signaler une anomalie ».</li><li><b>Saisi deux fois ? Refusé.</b> Même écrit autrement : « p-1 » pour « P1 ». Le guichet le dit, et n’écrit rien.</li><li><b>Enfin, les vraies données.</b> Les lignes du tableau Excel passent un contrôle, puis rejoignent la base. Sur place, sans l’assistant. Ce qui est douteux est mis de côté, pas inventé.</li><li><b>Dix bases à essayer.</b> Subventions, planning d’équipe, bâtiments, achats et budget, prêt de matériel, conventions, ateliers, véhicules, lien avec les communes, aides en santé. Tout y est inventé : on ne peut rien casser.</li><li><b>Pour essayer, trois gestes.</b> Télécharger une base. L’ouvrir dans Grist : bouton Ajouter, puis Importer un document. Cliquer partout. Pas de Grist au bureau ? Un compte gratuit suffit pour essayer.</li><li><b>Pour faire la sienne, cinq étapes.</b> Dire son besoin. Essayer sur des données inventées. Installer, avec une notice et une fiche pour l’informatique. Remplir sur son poste. Faire vivre : un manque se corrige sur une copie sans données.</li><li><b>Une méthode libre.</b> Construite avec l’IA et l’expérience d’une fonctionnaire, plus de 24 ans en collectivité. Ce n’est ni un logiciel de comptabilité, ni un logiciel de paie. À tester, à critiquer, à améliorer.</li>
+</ol></details>
+</main>
+</body>
+</html>

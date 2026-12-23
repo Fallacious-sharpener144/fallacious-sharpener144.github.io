@@ -1,0 +1,18 @@
+[
+ {"id": "grist", "outil": "grist-ia", "titre": "Une base Grist, avec l’IA", "affiche": "Trois tableurs côte à côte se contredisent. Le titre demande : trois plannings, lequel est le bon ?",
+  "texte": [
+   ["Trois plannings", "Trois tableurs se contredisent. Lundi, l’Agent 02 est en congé, ou présent, ou on ne sait pas. Lequel est le bon ?"],
+   ["Au bureau", "« Il faut l’ouvrir chacun son tour. » « Le code couleur, une seule collègue le connaît. » « Je découvre les retards quand on me téléphone. »"],
+   ["On raconte ce qu’on suit", "À un assistant IA, avec ses mots : « On suit les congés de 18 agents, dans trois équipes. À l’accueil, il faut toujours quatre personnes. » Il questionne, puis propose. Rien ne se construit sans accord."],
+   ["Les vraies données restent ici", "Elles ne sont jamais montrées à l’assistant. Il travaille sur de l’inventé : Agent 01, Agent 02. On essaie, on corrige, on recommence."],
+   ["Les tableaux se parlent", "Un nom s’écrit une fois, puis se choisit dans une liste. Grist est un logiciel libre, qui ressemble à un tableur."],
+   ["Un seul planning, pour tous", "Une ligne par agent, une couleur par situation. En rouge, un jour avec 3 présents à l’accueil : il en faut 4."],
+   ["Poser des jours, en trois temps", "Qui ? Quels jours ? Quoi ? Le solde s’affiche avant d’enregistrer : 36 jours de droits, 28 posés, 8 qui restent."],
+   ["Le guichet unique", "On cherche, on voit ce qui presse, on clique sur ce qu’on veut faire. L’exemple montre un suivi de bâtiments inventés, et le bouton « Signaler une anomalie »."],
+   ["Saisi deux fois ? Refusé", "Même écrit autrement : « p-1 » pour « P1 ». Le guichet le dit, et n’écrit rien."],
+   ["Enfin, les vraies données", "Les lignes du tableau Excel passent un contrôle, puis rejoignent la base. Sur place, sans l’assistant. Ce qui est douteux est mis de côté, pas inventé."],
+   ["Dix bases à essayer", "Subventions, planning d’équipe, bâtiments, achats et budget, prêt de matériel, conventions, ateliers, véhicules, lien avec les communes, aides en santé. Tout y est inventé : on ne peut rien casser."],
+   ["Pour essayer, trois gestes", "Télécharger une base. L’ouvrir dans Grist : bouton Ajouter, puis Importer un document. Cliquer partout. Pas de Grist au bureau ? Un compte gratuit suffit pour essayer."],
+   ["Pour faire la sienne, cinq étapes", "Dire son besoin. Essayer sur des données inventées. Installer, avec une notice et une fiche pour l’informatique. Remplir sur son poste. Faire vivre : un manque se corrige sur une copie sans données."],
+   ["Une méthode libre", "Construite avec l’IA et l’expérience d’une fonctionnaire, plus de 24 ans en collectivité. Ce n’est ni un logiciel de comptabilité, ni un logiciel de paie. À tester, à critiquer, à améliorer."]]}
+]

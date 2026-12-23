@@ -10,7 +10,7 @@
 |---|---|---|
 | **8 h 30.** Le toit de l'école fuit | Achat juste | [Ouvrir](https://sandrineanne.github.io/achat-juste-et-dans-les-regles/) · [Voir le film](https://sandrineanne.github.io/achat-juste-et-dans-les-regles/decouvrir.html#film) |
 | **10 h 15.** Une question tombe au guichet | L'assistant des secrétaires de mairie | [Ouvrir](https://sandrineanne.github.io/Assistant-des-secretaires-de-mairies/) · [Voir le film](https://sandrineanne.github.io/Assistant-des-secretaires-de-mairies/video/installer-l-assistant.mp4) |
-| **11 h 30.** Trois versions du planning | Une base Grist, avec l'IA | [Découvrir la méthode](https://github.com/SandrineAnne/Construire-base-Grist-avec-un-LLM) · [Essayer une base](https://github.com/SandrineAnne/Construire-base-Grist-avec-un-LLM/blob/main/docs/demonstrations.md) |
+| **11 h 30.** Trois versions du planning | Une base Grist, avec l'IA | [Découvrir la méthode](https://github.com/SandrineAnne/Construire-base-Grist-avec-un-LLM) · [Voir le film](https://sandrineanne.github.io/films/grist.html) · [Essayer une base](https://github.com/SandrineAnne/Construire-base-Grist-avec-un-LLM/blob/main/docs/demonstrations.md) |
 | **14 h.** On en est où du budget ? | Cycle budgétaire | [Ouvrir](https://sandrineanne.github.io/cycle-budgetaire/) |
 | **16 h.** Le budget de l'État arrive | Du PLF 2027 au BP 2027 | [Ouvrir](https://sandrineanne.github.io/Du-PLF-2027-au-BP-2027/) |
 | **18 h.** Réunion du centre d'action sociale | L'analyse des besoins sociaux | [Ouvrir](https://sandrineanne.github.io/Analyse-besoins-sociaux-autonome/) |
@@ -24,7 +24,8 @@ Ces outils sont construits avec l'IA et l'expérience d'une fonctionnaire, plus 
 
 1. Ajouter ses quelques lignes dans [`outils/outils.json`](outils/outils.json) : l'heure, le moment vécu, ce que l'on ressent, l'adresse.
 2. Déposer une image de son écran, 1200 × 750, dans [`images/`](images).
-3. Lancer `python3 outils/construire.py` : la page `index.html` est refaite.
+3. S'il y a un film : le déposer dans [`films/`](films) avec une image d'affiche, et écrire son texte dans [`outils/films.json`](outils/films.json).
+4. Lancer `python3 outils/construire.py` : la page `index.html` est refaite.
 
 L'ouverture se joue toute seule : la journée passe au-dessus des mairies. On peut aussi **faire glisser le soleil**, au doigt, à la souris ou avec les flèches du clavier. Le ciel, la pluie, les fenêtres et l'horloge de l'hôtel de ville suivent l'heure ([`outils/journee.js`](outils/journee.js)). Les heures et les phrases viennent de `outils.json` : rien à changer ailleurs. Si les animations sont réduites sur l'ordinateur, rien ne bouge seul.
 
