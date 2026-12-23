@@ -1,0 +1,402 @@
+[
+[
+"abs-01-ain.html",
+"01 Ain"
+],
+[
+"abs-02-aisne.html",
+"02 Aisne"
+],
+[
+"abs-03-allier.html",
+"03 Allier"
+],
+[
+"abs-04-alpes-de-haute-provence.html",
+"04 Alpes-de-Haute-Provence"
+],
+[
+"abs-05-hautes-alpes.html",
+"05 Hautes-Alpes"
+],
+[
+"abs-06-alpes-maritimes.html",
+"06 Alpes-Maritimes"
+],
+[
+"abs-07-ardeche.html",
+"07 Ardèche"
+],
+[
+"abs-08-ardennes.html",
+"08 Ardennes"
+],
+[
+"abs-09-ariege.html",
+"09 Ariège"
+],
+[
+"abs-10-aube.html",
+"10 Aube"
+],
+[
+"abs-11-aude.html",
+"11 Aude"
+],
+[
+"abs-12-aveyron.html",
+"12 Aveyron"
+],
+[
+"abs-13-bouches-du-rhone.html",
+"13 Bouches-du-Rhône"
+],
+[
+"abs-14-calvados.html",
+"14 Calvados"
+],
+[
+"abs-15-cantal.html",
+"15 Cantal"
+],
+[
+"abs-16-charente.html",
+"16 Charente"
+],
+[
+"abs-17-charente-maritime.html",
+"17 Charente-Maritime"
+],
+[
+"abs-18-cher.html",
+"18 Cher"
+],
+[
+"abs-19-correze.html",
+"19 Corrèze"
+],
+[
+"abs-21-cote-d-or.html",
+"21 Côte-d’Or"
+],
+[
+"abs-22-cotes-d-armor.html",
+"22 Côtes-d’Armor"
+],
+[
+"abs-23-creuse.html",
+"23 Creuse"
+],
+[
+"abs-24-dordogne.html",
+"24 Dordogne"
+],
+[
+"abs-25-doubs.html",
+"25 Doubs"
+],
+[
+"abs-26-drome.html",
+"26 Drôme"
+],
+[
+"abs-27-eure.html",
+"27 Eure"
+],
+[
+"abs-28-eure-et-loir.html",
+"28 Eure-et-Loir"
+],
+[
+"abs-29-finistere.html",
+"29 Finistère"
+],
+[
+"abs-2a-corse-du-sud.html",
+"2A Corse-du-Sud"
+],
+[
+"abs-2b-haute-corse.html",
+"2B Haute-Corse"
+],
+[
+"abs-30-gard.html",
+"30 Gard"
+],
+[
+"abs-31-haute-garonne.html",
+"31 Haute-Garonne"
+],
+[
+"abs-32-gers.html",
+"32 Gers"
+],
+[
+"abs-33-gironde.html",
+"33 Gironde"
+],
+[
+"abs-34-herault.html",
+"34 Hérault"
+],
+[
+"abs-35-ille-et-vilaine.html",
+"35 Ille-et-Vilaine"
+],
+[
+"abs-36-indre.html",
+"36 Indre"
+],
+[
+"abs-37-indre-et-loire.html",
+"37 Indre-et-Loire"
+],
+[
+"abs-38-isere.html",
+"38 Isère"
+],
+[
+"abs-39-jura.html",
+"39 Jura"
+],
+[
+"abs-40-landes.html",
+"40 Landes"
+],
+[
+"abs-41-loir-et-cher.html",
+"41 Loir-et-Cher"
+],
+[
+"abs-42-loire.html",
+"42 Loire"
+],
+[
+"abs-43-haute-loire.html",
+"43 Haute-Loire"
+],
+[
+"abs-44-loire-atlantique.html",
+"44 Loire-Atlantique"
+],
+[
+"abs-45-loiret.html",
+"45 Loiret"
+],
+[
+"abs-46-lot.html",
+"46 Lot"
+],
+[
+"abs-47-lot-et-garonne.html",
+"47 Lot-et-Garonne"
+],
+[
+"abs-48-lozere.html",
+"48 Lozère"
+],
+[
+"abs-49-maine-et-loire.html",
+"49 Maine-et-Loire"
+],
+[
+"abs-50-manche.html",
+"50 Manche"
+],
+[
+"abs-51-marne.html",
+"51 Marne"
+],
+[
+"abs-52-haute-marne.html",
+"52 Haute-Marne"
+],
+[
+"abs-53-mayenne.html",
+"53 Mayenne"
+],
+[
+"abs-54-meurthe-et-moselle.html",
+"54 Meurthe-et-Moselle"
+],
+[
+"abs-55-meuse.html",
+"55 Meuse"
+],
+[
+"abs-56-morbihan.html",
+"56 Morbihan"
+],
+[
+"abs-57-moselle.html",
+"57 Moselle"
+],
+[
+"abs-58-nievre.html",
+"58 Nièvre"
+],
+[
+"abs-59-nord.html",
+"59 Nord"
+],
+[
+"abs-60-oise.html",
+"60 Oise"
+],
+[
+"abs-61-orne.html",
+"61 Orne"
+],
+[
+"abs-62-pas-de-calais.html",
+"62 Pas-de-Calais"
+],
+[
+"abs-63-puy-de-dome.html",
+"63 Puy-de-Dôme"
+],
+[
+"abs-64-pyrenees-atlantiques.html",
+"64 Pyrénées-Atlantiques"
+],
+[
+"abs-65-hautes-pyrenees.html",
+"65 Hautes-Pyrénées"
+],
+[
+"abs-66-pyrenees-orientales.html",
+"66 Pyrénées-Orientales"
+],
+[
+"abs-67-bas-rhin.html",
+"67 Bas-Rhin"
+],
+[
+"abs-68-haut-rhin.html",
+"68 Haut-Rhin"
+],
+[
+"abs-69-rhone.html",
+"69 Rhône"
+],
+[
+"abs-70-haute-saone.html",
+"70 Haute-Saône"
+],
+[
+"abs-71-saone-et-loire.html",
+"71 Saône-et-Loire"
+],
+[
+"abs-72-sarthe.html",
+"72 Sarthe"
+],
+[
+"abs-73-savoie.html",
+"73 Savoie"
+],
+[
+"abs-74-haute-savoie.html",
+"74 Haute-Savoie"
+],
+[
+"abs-75-paris.html",
+"75 Paris"
+],
+[
+"abs-76-seine-maritime.html",
+"76 Seine-Maritime"
+],
+[
+"abs-77-seine-et-marne.html",
+"77 Seine-et-Marne"
+],
+[
+"abs-78-yvelines.html",
+"78 Yvelines"
+],
+[
+"abs-79-deux-sevres.html",
+"79 Deux-Sèvres"
+],
+[
+"abs-80-somme.html",
+"80 Somme"
+],
+[
+"abs-81-tarn.html",
+"81 Tarn"
+],
+[
+"abs-82-tarn-et-garonne.html",
+"82 Tarn-et-Garonne"
+],
+[
+"abs-83-var.html",
+"83 Var"
+],
+[
+"abs-84-vaucluse.html",
+"84 Vaucluse"
+],
+[
+"abs-85-vendee.html",
+"85 Vendée"
+],
+[
+"abs-86-vienne.html",
+"86 Vienne"
+],
+[
+"abs-87-haute-vienne.html",
+"87 Haute-Vienne"
+],
+[
+"abs-88-vosges.html",
+"88 Vosges"
+],
+[
+"abs-89-yonne.html",
+"89 Yonne"
+],
+[
+"abs-90-territoire-de-belfort.html",
+"90 Territoire de Belfort"
+],
+[
+"abs-91-essonne.html",
+"91 Essonne"
+],
+[
+"abs-92-hauts-de-seine.html",
+"92 Hauts-de-Seine"
+],
+[
+"abs-93-seine-saint-denis.html",
+"93 Seine-Saint-Denis"
+],
+[
+"abs-94-val-de-marne.html",
+"94 Val-de-Marne"
+],
+[
+"abs-95-val-d-oise.html",
+"95 Val-d’Oise"
+],
+[
+"abs-971-guadeloupe.html",
+"971 Guadeloupe"
+],
+[
+"abs-972-martinique.html",
+"972 Martinique"
+],
+[
+"abs-973-guyane.html",
+"973 Guyane"
+],
+[
+"abs-974-la-reunion.html",
+"974 La Réunion"
+]
+]
