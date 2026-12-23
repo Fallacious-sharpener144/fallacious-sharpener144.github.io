@@ -21,7 +21,7 @@
   "ouvrir": "/cycle-budgetaire/", "fichier": "/cycle-budgetaire/index.html", "enregistrer": "Cycle-budgetaire.html", "poids": "moins de 1 Mo",
   "code": "cycle-budgetaire"},
  {"id": "plf-2027", "heure": "16 h", "ciel": "orage", "objet": "parapluie",
-  "moment": "Le budget de l’État est voté. Et ici, ça change quoi ?",
+  "moment": "Le budget de l’État arrive. Et ici, ça change quoi ?",
   "ressenti": "On voit venir l’orage. Et on a le temps d’ouvrir le parapluie.",
   "nom": "Du PLF 2027 au BP 2027", "sert": "Estimer l’effet du budget de l’État sur une commune, une intercommunalité ou un département.",
   "image": "plf-2027.webp", "alt": "Le simulateur du budget 2027 : une carte de France, département par département, et une case pour chercher sa collectivité.",
