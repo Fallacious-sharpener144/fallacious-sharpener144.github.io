@@ -5,6 +5,7 @@
   "nom": "Achat juste", "sert": "Préparer, comparer et suivre un achat, et voir ce qu’il pèse dans le budget.",
   "image": "achat-juste.webp", "alt": "L’écran d’Achat juste : une balance pèse un achat de 45 000 € face au seuil de 100 000 €. Réponse : des devis suffisent.",
   "ouvrir": "/achat-juste-et-dans-les-regles/", "fichier": "/achat-juste-et-dans-les-regles/Achat-juste.html", "enregistrer": "Achat-juste.html", "poids": "14 Mo",
+  "film": "/achat-juste-et-dans-les-regles/decouvrir.html#film", "duree": "1 min 42",
   "code": "achat-juste-et-dans-les-regles"},
  {"id": "assistant-mairie", "heure": "10 h 15", "ciel": "clair", "objet": "mairie",
   "moment": "Une question tombe au guichet. Personne à qui la poser.",
