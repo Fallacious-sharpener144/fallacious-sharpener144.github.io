@@ -1,6 +1,6 @@
 # Des outils gratuits pour les communes
 
-[![Une journée à la mairie, en plus tranquille. Un village dessiné : l'école, la mairie, les maisons, un grand soleil.](images/partage.png)](https://sandrineanne.github.io/)
+[![Une journée à la mairie, en plus tranquille. Une rue dessinée : sept vraies mairies du Loiret, un grand soleil.](images/partage.png)](https://sandrineanne.github.io/)
 
 ### [➜ Ouvrir la page des outils](https://sandrineanne.github.io/)
 
@@ -29,4 +29,4 @@ La page ne contient ni cookie, ni mesure d'audience, ni appel vers un autre site
 
 ## Licences
 
-Code, textes et dessins : [EUPL 1.2](LICENSE). Polices Figtree et Young Serif : SIL Open Font License, dans [`polices/`](polices). Photos visibles dans les écrans : mairies, [auteurs et licences](https://github.com/SandrineAnne/Assistant-des-secretaires-de-mairies/blob/main/images/mairies/CREDITS.md) ; bateaux de Loire à Jargeau, Roulex_45, CC BY-SA 3.0.
+Code, textes et dessins : [EUPL 1.2](LICENSE), sauf la rue des mairies ([`outils/mairies.py`](outils/mairies.py)), redessinée d'après des photos sous licence CC BY-SA : [quelles mairies, quels auteurs](images/MAIRIES.md). Polices Figtree et Young Serif : SIL Open Font License, dans [`polices/`](polices). Photos visibles dans les écrans : mairies, [auteurs et licences](https://github.com/SandrineAnne/Assistant-des-secretaires-de-mairies/blob/main/images/mairies/CREDITS.md) ; bateaux de Loire à Jargeau, Roulex_45, CC BY-SA 3.0.
