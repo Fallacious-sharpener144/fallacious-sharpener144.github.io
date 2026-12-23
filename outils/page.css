@@ -1,0 +1,75 @@
+@font-face { font-family:"Young Serif"; src:url(polices/young-serif.woff2) format("woff2"); font-display:swap }
+@font-face { font-family:Figtree; src:url(polices/figtree.woff2) format("woff2"); font-weight:300 900; font-display:swap }
+:root { --encre:#1b1e55; --papier:#fff; --jaune:#ffd95a; --rouge:#c4412f; --large:1240px }
+* { box-sizing:border-box }
+html { scroll-behavior:smooth; -webkit-text-size-adjust:100% }
+body { margin:0; font:400 1.125rem/1.55 Figtree, system-ui, sans-serif; color:var(--encre); background:#cfe6fa }
+h1, h2 { font-family:"Young Serif", Georgia, serif; font-weight:400; text-wrap:balance; margin:0 }
+p { margin:0 } img, svg { display:block; max-width:100% }
+a { color:inherit } :focus-visible { outline:4px solid var(--rouge); outline-offset:4px; border-radius:6px }
+.cache { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+.saut { position:absolute; left:16px; top:-80px; background:var(--encre); color:#fff; padding:12px 20px; border-radius:0 0 10px 10px; z-index:9 } .saut:focus { top:0 }
+.dedans { width:min(var(--large), 100% - 48px); margin-inline:auto }
+
+/* Le matin */
+.ouverture { background:linear-gradient(#a9d3f7, #dff0fd 72%); position:relative; overflow:hidden; padding:clamp(40px, 4.4vw, 64px) 0 0 }
+.ouverture::before { content:""; position:absolute; right:max(6vw, 50% - 560px); top:clamp(40px, 9vw, 150px); width:clamp(90px, 17vw, 250px); aspect-ratio:1; border-radius:50%; background:#ffd95a; box-shadow:0 0 0 clamp(14px, 2.4vw, 36px) rgb(255 217 90 / .34), 0 0 0 clamp(32px, 5.4vw, 82px) rgb(255 217 90 / .18) } .ouverture > * { position:relative }
+.ouverture h1 { font-size:clamp(2.7rem, 6.4vw, 5.4rem); line-height:1.03; letter-spacing:-.02em; max-width:13ch }
+.ouverture .chapo { font-size:clamp(1.15rem, 1.7vw, 1.45rem); line-height:1.45; max-width:40ch; margin-top:22px; text-wrap:balance }
+.direct { margin-top:clamp(26px, 3vw, 40px) } .direct h2 { font:700 1.05rem/1.3 Figtree, sans-serif; margin-bottom:12px }
+.direct ul { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:10px }
+.direct a { display:inline-flex; align-items:center; min-height:50px; padding:8px 20px; border-radius:12px; background:var(--encre); color:#fff; font-weight:600; text-decoration:none } .direct a:hover { background:#000 }
+.village { width:100%; height:clamp(190px, 27vw, 400px); margin-top:18px; margin-bottom:-1px; pointer-events:none }
+
+/* Un moment de la journée */
+.moment { position:relative; overflow:hidden; padding:clamp(56px, 7vw, 104px) 0 clamp(96px, 11vw, 168px); background:var(--fond); color:var(--texte) }
+.moment .dedans { display:grid; grid-template-columns:minmax(0, 5fr) minmax(0, 6fr); gap:clamp(32px, 5vw, 84px); align-items:center }
+.horizon { position:absolute; left:0; bottom:-1px; width:100%; height:clamp(36px, 5vw, 84px); fill:var(--suite) }
+.quand { display:flex; flex-direction:column; gap:10px; font-size:clamp(1.1rem, 1.4vw, 1.28rem); line-height:1.4 } .quand time { font-family:"Young Serif", Georgia, serif; font-size:2.1em; line-height:1; white-space:nowrap }
+.moment h2 { font-size:clamp(2.1rem, 3.9vw, 3.6rem); line-height:1.1; letter-spacing:-.012em; margin-top:18px }
+.outil { margin-top:30px; padding-left:18px; border-left:5px solid var(--marque) } .outil b { display:block; font-size:1.3rem; line-height:1.3 } .outil p { max-width:46ch }
+.gestes { display:flex; flex-wrap:wrap; gap:12px; margin-top:26px; align-items:flex-start }
+.bouton { display:inline-flex; align-items:center; gap:.5em; min-height:54px; padding:10px 24px; border-radius:12px; font:700 1.08rem/1.25 Figtree, sans-serif; text-decoration:none; border:2px solid var(--texte); color:var(--texte); background:none; cursor:pointer }
+.bouton.plein { background:var(--plein); color:var(--surplein); border-color:var(--plein) } .bouton:hover { text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:2px } .bouton small { font-size:.86em; font-weight:500 }
+.detail { margin-top:14px; font-size:1rem; max-width:48ch }
+details.choix[open] { width:100%; max-width:440px } details.choix summary { list-style:none; width:max-content; max-width:100% } details.choix summary::-webkit-details-marker { display:none }
+.choix-dep { margin-top:14px; display:flex; flex-wrap:wrap; gap:10px; align-items:end } .choix-dep label { width:100%; font-weight:600 } .choix-dep select { min-height:54px; flex:1 1 200px; min-width:0; font:500 1.05rem Figtree, sans-serif; padding:0 12px; border:2px solid var(--texte); border-radius:12px; background:#fff; color:var(--encre) }
+
+/* L'écran, comme sur le bureau */
+.scene { position:relative; padding-bottom:26px } .ecran { border:12px solid #15173a; border-bottom-width:16px; border-radius:18px 18px 8px 8px; overflow:hidden; background:#15173a; aspect-ratio:1200 / 750; box-shadow:0 34px 60px -18px rgb(10 12 40 / .5) } .ecran img { width:100%; height:100%; object-fit:cover; object-position:0 0 }
+.scene::before { content:""; position:absolute; left:-4%; right:-4%; bottom:10px; height:18px; border-radius:4px 4px 16px 16px; background:linear-gradient(#cfd3e6, #8f95b8) } .scene::after { content:""; position:absolute; left:42%; right:42%; bottom:21px; height:7px; border-radius:0 0 8px 8px; background:#7b81a8 }
+.objet { position:absolute; width:clamp(150px, 39%, 250px); height:auto; left:-9%; bottom:-40px; overflow:visible; filter:drop-shadow(0 14px 14px rgb(10 12 40 / .32)) }
+
+/* Les heures */
+.matin { --fond:#ffd95a; --texte:#1b1e55; --marque:#1b1e55; --plein:#1b1e55; --surplein:#fff }
+.clair { --fond:#d3ecdf; --texte:#123c35; --marque:#1d7a63; --plein:#123c35; --surplein:#fff }
+.plein-jour { --fond:#2d3aa6; --texte:#fff; --marque:#ffd95a; --plein:#ffd95a; --surplein:#1b1e55 }
+.orage { --fond:#4b5478; --texte:#fff; --marque:#a9d3f7; --plein:#fff; --surplein:#2c3350 }
+.soir { --fond:#f8b69f; --texte:#4a1230; --marque:#c4412f; --plein:#4a1230; --surplein:#fff }
+.nuit { --fond:#12143c; --texte:#fff; --marque:#ffd95a; --plein:#ffd95a; --surplein:#12143c }
+
+/* La fin de la journée */
+.fin-journee { background:#12143c; color:#fff; padding-top:20px } .vrai { display:grid; grid-template-columns:minmax(0, 6fr) minmax(0, 5fr); gap:clamp(28px, 5vw, 80px); align-items:start } .vrai h2 { font-size:clamp(1.9rem, 3.2vw, 2.9rem); line-height:1.12 } .vrai p { margin-top:16px; max-width:54ch }
+.vrai a { text-underline-offset:4px } .plus h2 { font-size:1.45rem } .plus ul { margin:14px 0 0; padding:0; list-style:none } .plus li { padding:14px 0; border-top:1px solid rgb(255 255 255 / .28) } .plus li a { font-weight:700 } .plus li span { display:block; font-size:1rem }
+.fin-journee .village { margin-top:60px } .bas { background:#0b0c28; color:#dfe2f5; padding:26px 0 34px; font-size:.98rem } .bas p + p { margin-top:8px }
+
+/* Le village */
+.village .mur { fill:#f3e3c7 } .village .m1 { fill:#fbf2df } .village .m2 { fill:#e9d3b3 } .ombre { fill:#7a5b4a; opacity:.2 } .toit { fill:#c65a43 } .t1 { fill:#6c7698 } .t2 { fill:#a8483a } .cheminee { fill:#a8483a } .rang { fill:none; stroke:#7f2f24; stroke-width:1.300; opacity:.45 } .vitre { fill:#7fa7cf } .croise { fill:none; stroke:#fff; stroke-width:2 } .porte { fill:#2d3aa6 }
+.cadran, .plaque { fill:#fff } .aiguille { stroke:#1b1e55; stroke-width:2.200; stroke-linecap:round; fill:none } .mot { font:800 10px Figtree, sans-serif; fill:#1b1e55; letter-spacing:.06em } .hampe { stroke:#6c7698; stroke-width:3 } .bleu { fill:#2d3aa6 } .blanc { fill:#fff } .rouge { fill:#c4412f }
+.tronc { fill:#7a5b4a } .feuille { fill:#4c8b63 } .f1 { fill:#3d7a57 } .f2 { fill:#77b184 } .c1 { fill:#b9dcc4 } .c2 { fill:#93c6a6 } .loin { opacity:.72 } .sol { fill:#ffd95a } .trottoir { fill:#e8bf3f }
+.objet .mur { fill:#f3e3c7 } .objet .m1 { fill:#fbf2df } .objet .m2 { fill:#e9d3b3 }
+.nuitee .mur { fill:#383d78 } .nuitee .m1 { fill:#424889 } .nuitee .m2 { fill:#31366c } .nuitee .toit { fill:#232755 } .nuitee .t1 { fill:#2a2f63 } .nuitee .cheminee { fill:#232755 } .nuitee .vitre { fill:#ffd977 } .nuitee .v3 { fill:#1d2048 } .nuitee .croise { stroke:#31366c } .nuitee .porte { fill:#1a1d45 } .nuitee .feuille { fill:#20284f } .nuitee .f2 { fill:#2a3462 } .nuitee .tronc { fill:#1a1d45 } .nuitee .c1 { fill:#1b1e50 } .nuitee .c2 { fill:#20245a } .nuitee .sol { fill:#0b0c28 } .nuitee .trottoir { fill:#171a42 } .nuitee .cadran { fill:#ffe9a8 } .nuitee .plaque { fill:#dfe2f5 } .nuitee .rang { opacity:.2 }
+
+/* Les objets */
+.soleil { fill:#ff9d3c } .rayons { stroke:#ff9d3c; stroke-width:7; stroke-linecap:round } .bulle > path:first-child { fill:#1d7a63 } .coche { fill:none; stroke:#fff; stroke-width:9; stroke-linecap:round; stroke-linejoin:round }
+.d1 { fill:#ffd95a } .d2 { fill:#f6bccb } .d3 { fill:#a9d3f7 } .tranche { stroke:#1b1e55; stroke-width:4; stroke-linecap:round; opacity:.55 } .tasse { fill:#c4412f } .anse { fill:none; stroke:#c4412f; stroke-width:9 } .cafe { fill:#5a3524 } .vapeur { fill:none; stroke:#8f95b8; stroke-width:5; stroke-linecap:round } .ombre-objet { fill:#1b1e55; opacity:.3 }
+.nuage { fill:#2c3350 } .goutte { stroke:#a9d3f7; stroke-width:6; stroke-linecap:round } .hampe2 { fill:none; stroke:#f3e3c7; stroke-width:9; stroke-linecap:round } .a { fill:#ffd95a } .b { fill:#ff9d3c } .pointe { stroke:#f3e3c7; stroke-width:8; stroke-linecap:round }
+.peau { fill:#f0c39c } .peau2 { fill:#a9693f } .gris { fill:#dfe2f5 } .brun { fill:#3a2320 } .roux { fill:#8a3b1e } .h1 { fill:#6c4a9c } .h2 { fill:#1d7a63 } .h3 { fill:#ffd95a } .h4 { fill:#2d3aa6 } .canne { fill:none; stroke:#5a3524; stroke-width:6; stroke-linecap:round } .bras1 { stroke:#5b3d87; stroke-width:12; stroke-linecap:round } .bras2 { stroke:#17654f; stroke-width:12; stroke-linecap:round } .roue { fill:none; stroke:#1b1e55; stroke-width:6 } .r2 { stroke-width:5 } .moyeu { fill:#1b1e55 } .dossier-f { fill:none; stroke:#1b1e55; stroke-width:6; stroke-linecap:round; stroke-linejoin:round }
+.etoiles { fill:#ffd95a } .poignee { fill:none; stroke:#7a3b22; stroke-width:12 } .valise { fill:#d9793f } .sangle { fill:#a34f24 } .boucle { fill:#ffd95a } .etiquette { fill:#fff } .coeur { fill:#c4412f }
+
+@media (max-width:900px) { .moment .dedans, .vrai { grid-template-columns:minmax(0, 1fr) } .scene { order:-1; margin-left:5% } .moment { padding-top:44px } .scene { margin-bottom:30px } .objet { width:min(36%, 190px); left:-7%; bottom:-26px } }
+@media (min-width:901px) { .ouverture .village { margin-top:-70px } }
+@media (max-width:640px) { .ouverture::before { top:auto; bottom:150px; right:9vw } }
+@media (max-width:480px) { .dedans { width:calc(100% - 36px) } .bouton, .direct a { width:100%; justify-content:center; text-align:center } .direct li, details.choix, details.choix summary { width:100% } .ecran { border-width:8px 8px 11px } }
+@media (prefers-reduced-motion:no-preference) { .bouton, .direct a { transition:background .15s } .scene:hover .objet { transform:translateY(-6px) rotate(-1.500deg) } .objet { transition:transform .25s } }
+@media print { .village, .horizon { display:none } .moment { color:#000; background:none; break-inside:avoid; padding:16px 0 } }

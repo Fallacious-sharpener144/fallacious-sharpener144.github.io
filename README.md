@@ -1,0 +1,32 @@
+# Des outils gratuits pour les communes
+
+[![Une journée à la mairie, en plus tranquille. Un village dessiné : l'école, la mairie, les maisons, un grand soleil.](images/partage.png)](https://sandrineanne.github.io/)
+
+### [➜ Ouvrir la page des outils](https://sandrineanne.github.io/)
+
+**Une seule adresse pour tous les outils.** Un clic les ouvre dans le navigateur. Il n'y a rien à installer.
+
+| Dans la journée | L'outil | Ouvrir |
+|---|---|---|
+| **8 h 30.** Le toit de l'école fuit | Achat juste | [Ouvrir](https://sandrineanne.github.io/achat-juste-et-dans-les-regles/) |
+| **10 h 15.** Une question tombe au guichet | L'assistant des secrétaires de mairie | [Ouvrir](https://sandrineanne.github.io/Assistant-des-secretaires-de-mairies/) |
+| **14 h.** On en est où du budget ? | Cycle budgétaire | [Ouvrir](https://sandrineanne.github.io/cycle-budgetaire/) |
+| **16 h.** Le budget de l'État est voté | Du PLF 2027 au BP 2027 | [Ouvrir](https://sandrineanne.github.io/Du-PLF-2027-au-BP-2027/) |
+| **18 h.** Réunion du centre d'action sociale | L'analyse des besoins sociaux | [Ouvrir](https://sandrineanne.github.io/Analyse-besoins-sociaux-autonome/) |
+| **22 h.** Une famille hésite à venir | Vivre dans un territoire | [Les Loges](https://sandrineanne.github.io/vivre-dans-les-loges/) · [Pays Giennois](https://sandrineanne.github.io/vivre-pays-giennois/) (démonstrations non officielles) |
+
+## Des premières versions
+
+Ces outils sont construits avec l'IA et l'expérience d'une fonctionnaire, plus de 24 ans en collectivité. **Ils ne remplacent ni un expert, ni un juriste.** À tester, à critiquer, à améliorer : [signaler quelque chose](https://github.com/SandrineAnne/sandrineanne.github.io/issues).
+
+## Ajouter un outil à la page
+
+1. Ajouter ses quelques lignes dans [`outils/outils.json`](outils/outils.json) : l'heure, le moment vécu, ce que l'on ressent, l'adresse.
+2. Déposer une image de son écran, 1200 × 750, dans [`images/`](images).
+3. Lancer `python3 outils/construire.py` : la page `index.html` est refaite.
+
+La page ne contient ni cookie, ni mesure d'audience, ni appel vers un autre site.
+
+## Licences
+
+Code, textes et dessins : [EUPL 1.2](LICENSE). Polices Figtree et Young Serif : SIL Open Font License, dans [`polices/`](polices). Photos visibles dans les écrans : mairies, [auteurs et licences](https://github.com/SandrineAnne/Assistant-des-secretaires-de-mairies/blob/main/images/mairies/CREDITS.md) ; bateaux de Loire à Jargeau, Roulex_45, CC BY-SA 3.0.

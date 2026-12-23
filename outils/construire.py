@@ -1,0 +1,86 @@
+#!/usr/bin/env python3
+"""Fabrique index.html à partir de outils.json. Pour ajouter un outil : une ligne dans outils.json, une image de 1200 × 750 dans images/, puis « python3 outils/construire.py »."""
+import base64, hashlib, html, json, pathlib, re, sys
+ICI = pathlib.Path(__file__).resolve().parent; RACINE = ICI.parent; sys.path.insert(0, str(ICI))
+from dessins import objet, village
+E = lambda t: html.escape(t, quote=True).replace(' :', '\u00a0:').replace(' ?', '\u00a0?').replace(' !', '\u00a0!').replace('« ', '«\u00a0').replace(' »', '\u00a0»').replace(' €', '\u00a0€')
+CIEL = {'matin': '#ffd95a', 'clair': '#d3ecdf', 'plein': '#2d3aa6', 'orage': '#4b5478', 'soir': '#f8b69f', 'nuit': '#12143c'}
+CLASSE = {'plein': 'plein-jour'}
+VAGUES = ['M0 60C220 10 420 74 700 44S1180 6 1440 48V90H0z', 'M0 40c260 44 480-30 760 4s420 40 680-8V90H0z', 'M0 56C300 84 520 6 820 26s420 56 620 14V90H0z']
+DEPOT = 'https://github.com/SandrineAnne/'
+O = json.loads((ICI / 'outils.json').read_text('utf-8'))
+DEPS = json.loads((ICI / 'departements.json').read_text('utf-8'))
+
+
+def gestes(o):
+    s = ''
+    for nom, u in o.get('liens') or [('Ouvrir l’outil', o['ouvrir'])]:
+        cache = '' if o.get('liens') else f'<span class="cache"> {E(o["nom"])}</span>'
+        s += f'<a class="bouton plein" href="{u}">{E(nom)}{cache}</a>'
+    if o.get('fichier'):
+        d = f' download="{o["enregistrer"]}"' if o.get('enregistrer') else ''
+        s += f'<a class="bouton" href="{o["fichier"]}"{d}>{E(o.get("libelleFichier", "Télécharger"))}<span class="cache"> {E(o["nom"])}</span> <small>({E(o["poids"])})</small></a>'
+    if o.get('departements'):
+        opts = ''.join(f'<option value="{f}">{E(n)}</option>' for f, n in DEPS)
+        base = o['ouvrir'] + 'departements/'
+        s += (f'<details class="choix"><summary class="bouton">Télécharger<span class="cache"> {E(o["nom"])}</span></summary><div class="choix-dep"><label for="dep">Le fichier d’un département</label>'
+              f'<select id="dep" data-base="{base}">{opts}</select><a class="bouton plein" id="dep-lien" href="{base}{DEPS[0][0]}" download>Télécharger ce département</a></div></details>')
+    return s
+
+
+def moment(i, o):
+    suite = CIEL[O[i + 1]['ciel']] if i + 1 < len(O) else None
+    detail = ''.join(f'<p class="detail">{E(o[k])}</p>' for k in ('sansFichier', 'note') if o.get(k))
+    horizon = f'<svg class="horizon" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true" style="--suite:{suite}"><path d="{VAGUES[i % 3]}"/></svg>' if suite else ''
+    h, m = re.match(r'(\d+) h ?(\d*)', o['heure']).groups()
+    return (f'<section class="moment {CLASSE.get(o["ciel"], o["ciel"])}" id="{o["id"]}" aria-labelledby="t-{o["id"]}"><div class="dedans"><div>'
+            f'<p class="quand"><time datetime="{int(h):02d}:{m or "00"}">{o["heure"].replace(" ", chr(160))}</time> <span>{E(o["moment"])}</span></p><h2 id="t-{o["id"]}">{E(o["ressenti"])}</h2>'
+            f'<div class="outil"><b>{E(o["nom"])}</b><p>{E(o["sert"])}</p></div><div class="gestes">{gestes(o)}</div>{detail}</div>'
+            f'<div class="scene"><div class="ecran"><img src="images/{o["image"]}" width="1200" height="750" alt="{E(o["alt"])}"{"" if i == 0 else " loading=" + chr(34) + "lazy" + chr(34)}></div>{objet(o["objet"])}</div></div>{horizon}</section>')
+
+
+def direct():
+    li = ''
+    for o in O:
+        for nom, u in o.get('liens') or [(o['nom'], o['ouvrir'])]: li += f'<li><a href="{u}">{E(nom)}</a></li>'
+    return li
+
+
+SCRIPT = "const d=document.getElementById('dep'),l=document.getElementById('dep-lien');if(d&&l){const m=()=>{l.href=d.dataset.base+d.value};d.addEventListener('change',m);m()}"
+css = (ICI / 'page.css').read_text('utf-8'); empreinte = base64.b64encode(hashlib.sha256(SCRIPT.encode()).digest()).decode()
+page = f'''<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-{empreinte}'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Des outils gratuits pour les communes</title>
+<meta name="description" content="Une journée à la mairie, en plus tranquille. Des outils gratuits pour les communes et les intercommunalités : un clic les ouvre.">
+<meta property="og:title" content="Une journée à la mairie, en plus tranquille"><meta property="og:description" content="Des outils gratuits pour les communes et les intercommunalités. Un clic les ouvre."><meta property="og:type" content="website"><meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://sandrineanne.github.io/"><meta property="og:image" content="https://sandrineanne.github.io/images/partage.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/icone.png">
+<!-- Page fabriquée par outils/construire.py : ne pas modifier à la main. -->
+<style>
+{css}</style>
+</head>
+<body>
+<a class="saut" href="#achat-juste">Aller aux outils</a>
+<header class="ouverture"><div class="dedans"><h1>Une journée à la mairie, en plus tranquille.</h1><p class="chapo">Des outils gratuits pour les communes et les intercommunalités. Un clic les ouvre, il n’y a rien à installer.</p>
+<nav class="direct" aria-labelledby="t-direct"><h2 id="t-direct">Ouvrir directement</h2><ul>{direct()}</ul></nav></div>{village('jour')}</header>
+<main>
+{chr(10).join(moment(i, o) for i, o in enumerate(O))}
+<section class="fin-journee" aria-labelledby="t-vrai"><div class="dedans vrai"><div><h2 id="t-vrai">Des premières versions, à tester, à critiquer, à améliorer.</h2>
+<p>Ces outils sont construits avec l’IA et l’expérience d’une fonctionnaire, plus de 24 ans en collectivité. Ils ne remplacent ni un expert, ni un juriste : tout se relit avant de s’en servir.</p>
+<p>Un chiffre paraît faux, un mot n’est pas clair, il manque quelque chose ? <a href="{DEPOT}sandrineanne.github.io/issues">Le signaler ici</a> aide tout le monde.</p></div>
+<div class="plus"><h2>Pour aller plus loin</h2><ul>
+<li><a href="{DEPOT}Construire-base-Grist-avec-un-LLM">Remplacer un tableau Excel partagé</a><span>La méthode, et dix bases à ouvrir tout de suite.</span></li>
+<li><a href="{DEPOT}skills-collectivites">Fabriquer ses propres outils</a><span>Deux guides pour créer un outil avec l’IA, puis l’entretenir.</span></li>
+<li><a href="/fraicheur-des-outils/">Vérifier que les outils sont à jour</a><span>Un robot relit les dates chaque mardi.</span></li></ul></div></div>{village('nuitee')}</section>
+</main>
+<footer class="bas"><div class="dedans"><p>Logiciels libres et gratuits. <a href="{DEPOT[:-1]}?tab=repositories">Le code de chaque outil</a>. Cette page ne dépose aucun cookie et ne compte pas les visites.</p>
+<p>Photos visibles dans les écrans : mairies, <a href="{DEPOT}Assistant-des-secretaires-de-mairies/blob/main/images/mairies/CREDITS.md">auteurs et licences</a> ; bateaux de Loire à Jargeau, Roulex_45, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr">CC BY-SA 3.0</a>.</p></div></footer>
+<script>{SCRIPT}</script>
+</body>
+</html>
+'''
+(RACINE / 'index.html').write_text(page, 'utf-8'); print('index.html', len(page) // 1024, 'Ko')
