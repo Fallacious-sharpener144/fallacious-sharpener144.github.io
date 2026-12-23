@@ -39,8 +39,8 @@
   "ressenti": "Elle se voit déjà poser ses valises ici.",
   "nom": "Vivre dans un territoire", "sert": "Un site d’accueil pour les nouveaux habitants : loyer, école, travail du conjoint, et même les étoiles.",
   "image": "vivre-loges.webp", "alt": "Le site « Vivre dans les Loges » : « Un nouveau poste ici ? Trouvons où poser vos valises. »",
-  "liens": [["Vivre dans les Loges", "/vivre-dans-les-loges/"], ["Vivre dans le Pays Giennois", "/vivre-pays-giennois/"]],
-  "note": "Deux démonstrations non officielles : elles n’engagent pas les collectivités citées.",
+  "liens": [["Vivre dans les Loges", "/vivre-dans-les-loges/"]],
+  "note": "Une démonstration non officielle : elle n’engage pas la Communauté de communes des Loges.",
   "fichier": "https://github.com/SandrineAnne/vivre-dans-un-territoire/archive/refs/heads/main.zip", "libelleFichier": "Télécharger le kit pour un autre territoire", "poids": "ZIP",
   "code": "vivre-dans-un-territoire"}
 ]

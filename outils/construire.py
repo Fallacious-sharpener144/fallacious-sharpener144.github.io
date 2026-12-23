@@ -42,7 +42,7 @@ def moment(i, o):
 def direct():
     li = ''
     for o in O:
-        for nom, u in o.get('liens') or [(o['nom'], o['ouvrir'])]: li += f'<li><a href="{u}">{E(nom)}</a></li>'
+        li += f'<li><a href="{o.get("ouvrir") or o["liens"][0][1]}">{E(o["nom"])}</a></li>'
     return li
 
 
@@ -65,7 +65,7 @@ page = f'''<!DOCTYPE html>
 </head>
 <body>
 <a class="saut" href="#achat-juste">Aller aux outils</a>
-<header class="ouverture"><div class="dedans"><h1>Une journée à la mairie, en plus tranquille.</h1><p class="chapo">Des outils gratuits pour les communes et les intercommunalités. Un clic les ouvre, il n’y a rien à installer.</p>
+<header class="ouverture"><div class="dedans"><h1>Une journée à la mairie, en plus tranquille.</h1><p class="chapo">Des outils gratuits pour les communes et les intercommunalités. Un clic les ouvre.</p>
 <nav class="direct" aria-labelledby="t-direct"><h2 id="t-direct">Ouvrir directement</h2><ul>{direct()}</ul></nav></div>{village('jour')}</header>
 <main>
 {chr(10).join(moment(i, o) for i, o in enumerate(O))}
