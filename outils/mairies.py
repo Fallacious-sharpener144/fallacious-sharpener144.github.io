@@ -8,7 +8,7 @@ def r(c, x, y, l, h): return f'<path class="{c}" d="M{x} {y}h{l}v{h}h-{l}z"/>'
 def trait(c, d): return f'<path class="{c}" d="{d}"/>'
 def arc(c, x, y, l, h): return f'<path class="{c}" d="M{x} {y + h}V{y + l / 2:g}a{l / 2:g} {l / 2:g} 0 0 1 {l} 0V{y + h}z"/>'
 def mot(t, x, y, k): return f'<text class="mot" x="{x}" y="{y}" text-anchor="middle" style="font-size:{k}px">{t}</text>'
-def horloge(x, y, k): return f'<circle class="cadran" cx="{x}" cy="{y}" r="{k}"/>' + trait('aiguille', f'M{x} {y}v-{k * .62:.0f}M{x} {y}h{k * .45:.0f}')
+def horloge(x, y, k): return (f'<circle class="cadran" cx="{x}" cy="{y}" r="{k}"/>' + ''.join(f'<path class="aiguille {c}" data-c="{x} {y}" transform="rotate({a} {x} {y})" d="M{x} {y}v-{k * l:.0f}"/>' for c, a, l in (('grande', 180, .66), ('petite', 255, .44))))  # 8 h 30
 def rayures(c, x, l, ys, h): return trait(c, ''.join(f'M{x} {y}h{l}v{h}h-{l}z' for y in ys))
 
 

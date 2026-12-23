@@ -26,6 +26,8 @@ Ces outils sont construits avec l'IA et l'expérience d'une fonctionnaire, plus 
 2. Déposer une image de son écran, 1200 × 750, dans [`images/`](images).
 3. Lancer `python3 outils/construire.py` : la page `index.html` est refaite.
 
+L'ouverture se joue toute seule : la journée passe au-dessus des mairies. On peut aussi **faire glisser le soleil**, au doigt, à la souris ou avec les flèches du clavier. Le ciel, la pluie, les fenêtres et l'horloge de l'hôtel de ville suivent l'heure ([`outils/journee.js`](outils/journee.js)). Les heures et les phrases viennent de `outils.json` : rien à changer ailleurs. Si les animations sont réduites sur l'ordinateur, rien ne bouge seul.
+
 La page ne contient ni cookie, ni mesure d'audience, ni appel vers un autre site.
 
 ## Licences
