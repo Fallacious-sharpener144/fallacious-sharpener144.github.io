@@ -1,6 +1,6 @@
 """Les dessins de la page : le village, le matin puis la nuit, et un objet par moment de la journée.
 Tout est dessiné ici, sans image extérieure. Les couleurs viennent des variables CSS --mur, --toit, --vitre…"""
-import random
+from mairies import rue
 
 
 def tuiles(haut, bas, l0, l1, pas=13):
@@ -9,21 +9,6 @@ def tuiles(haut, bas, l0, l1, pas=13):
     while y < bas - 7:
         demi = l0 + (l1 - l0) * (y - haut) / (bas - haut) - 4; n = int((2 * demi - (pas / 2 if j % 2 else 0)) / pas); x = -n * pas / 2
         s += '<path d="' + ''.join(f'M{x + i * pas:.1f} {y:.1f}a{pas / 2:.1f} {pas / 2:.1f} 0 0 0 {pas} 0' for i in range(n)) + '" class="rang"/>'; y += 8; j += 1
-    return s
-
-
-def maison(x, sol, l, h, toit, n, r, porte=True):
-    t = h * .55
-    s = f'<path class="mur m{n % 3}" d="M{x} {sol - h}h{l}v{h}h-{l}z"/><path class="ombre" d="M{x + l * .82:.1f} {sol - h}h{l * .18:.1f}v{h}h-{l * .18:.1f}z"/>'
-    s += f'<path class="cheminee" d="M{x + l * .68:.1f} {sol - h - t * .95:.1f}h{l * .1:.1f}v{t * .6:.1f}h-{l * .1:.1f}z"/>'
-    s += f'<path class="toit t{toit}" d="M{x - 8} {sol - h + 4}L{x + l * .16:.1f} {sol - h - t:.1f}H{x + l * .84:.1f}L{x + l + 8} {sol - h + 4}z"/>'
-    k = max(2, round(l / 42)); pas = l / k
-    for i in range(k):
-        cx = x + pas * (i + .5)
-        if porte and i == n % k:
-            s += f'<path class="porte" d="M{cx - 9:.1f} {sol}v-34h18v34z"/>'
-        else:
-            s += f'<path class="vitre v{r.randint(0, 3)}" d="M{cx - 8:.1f} {sol - h * .72:.1f}h16v22h-16z"/><path class="croise" d="M{cx:.1f} {sol - h * .72:.1f}v22M{cx - 8:.1f} {sol - h * .72 + 10:.1f}h16"/>'
     return s
 
 
@@ -48,23 +33,15 @@ def ecole(x, sol, e=1):
 
 
 def village(classe):
-    """1600 × 420 : collines, église au loin, maisons, mairie, école, arbres."""
-    r, sol = random.Random(12), 372
+    """1600 × 330 : collines, église au loin, la rue des sept vraies mairies, arbres."""
+    sol = 372
     s = '<path class="colline c1" d="M0 250C200 190 380 240 560 214S980 150 1180 200s300 40 420 8V420H0z"/><path class="colline c2" d="M0 300c180-50 340-10 520-30s360-60 560-24 340 20 520-6V420H0z"/>'
-    s += '<g class="loin"><path class="mur m2" d="M1212 226h30v74h-30z"/><path class="toit t2" d="M1206 228l21-74 21 74z"/><path class="mur m2" d="M1242 258h70v42h-70z"/><path class="toit t2" d="M1238 260l10-26h58l10 26z"/></g>'
-    x, n = -20, 0
-    for l, h, e in ((96, 66, 1), (74, 84, 1), (118, 60, 1)):
-        s += maison(x, sol, l, h, n % 3, n, r); x += l + 6; n += 1
-    s += ecole(470, sol, 1.12); x = 632
-    for l, h in ((92, 72), (70, 92)):
-        s += maison(x, sol, l, h, (n + 1) % 3, n, r); x += l + 6; n += 1
-    s += mairie(948, sol, 1.18); x = 1098
-    for l, h in ((86, 78), (116, 58), (78, 88), (104, 66), (96, 80)):
-        s += maison(x, sol, l, h, n % 3, n, r); x += l + 5; n += 1
-    for a, t in ((292, 96), (326, 70), (612, 78), (806, 104), (1088, 84), (1392, 92)):
-        s += arbre(a, sol + 2, t, int(a))
-    s += '<path class="sol" d="M0 370H1600V420H0z"/><path class="trottoir" d="M0 370H1600v8H0z"/>'
-    return f'<svg class="village {classe}" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">{s}</svg>'
+    s += '<g class="loin" transform="translate(-216 -4)"><path class="mur m2" d="M1212 196h30v104h-30z"/><path class="toit t2" d="M1206 198l21-74 21 74z"/><path class="mur m2" d="M1242 228h70v72h-70z"/><path class="toit t2" d="M1238 230l10-26h58l10 26z"/></g>'
+    facades, trous = rue(sol, 18, 38.4, 33)
+    for i, a in enumerate((6, *trous, 1594)):
+        s += arbre(a, sol + 2, (84, 74, 104, 92, 112, 88, 98, 90)[i], i)
+    s += facades + '<path class="sol" d="M0 370H1600V420H0z"/><path class="trottoir" d="M0 370H1600v8H0z"/>'
+    return f'<svg class="village {classe}" viewBox="0 90 1600 330" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">{s}</svg>'
 
 
 OBJETS = {

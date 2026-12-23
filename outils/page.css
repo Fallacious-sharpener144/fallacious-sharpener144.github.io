@@ -19,7 +19,7 @@ a { color:inherit } :focus-visible { outline:4px solid var(--rouge); outline-off
 .direct { margin-top:clamp(26px, 3vw, 40px) } .direct h2 { font:700 1.05rem/1.3 Figtree, sans-serif; margin-bottom:12px }
 .direct ul { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:10px }
 .direct a { display:inline-flex; align-items:center; min-height:50px; padding:8px 20px; border-radius:12px; background:var(--encre); color:#fff; font-weight:600; text-decoration:none } .direct a:hover { background:#000 }
-.village { width:100%; height:clamp(190px, 27vw, 400px); margin-top:18px; margin-bottom:-1px; pointer-events:none }
+.village { width:100%; height:clamp(210px, 21vw, 480px); margin-top:18px; margin-bottom:-1px; pointer-events:none }
 
 /* Un moment de la journée */
 .moment { position:relative; overflow:hidden; padding:clamp(56px, 7vw, 104px) 0 clamp(96px, 11vw, 168px); background:var(--fond); color:var(--texte) }
@@ -60,6 +60,11 @@ details.choix[open] { width:100%; max-width:440px } details.choix summary { list
 .objet .mur { fill:#f3e3c7 } .objet .m1 { fill:#fbf2df } .objet .m2 { fill:#e9d3b3 }
 .nuitee .mur { fill:#383d78 } .nuitee .m1 { fill:#424889 } .nuitee .m2 { fill:#31366c } .nuitee .toit { fill:#232755 } .nuitee .t1 { fill:#2a2f63 } .nuitee .cheminee { fill:#232755 } .nuitee .vitre { fill:#ffd977 } .nuitee .v3 { fill:#1d2048 } .nuitee .croise { stroke:#31366c } .nuitee .porte { fill:#1a1d45 } .nuitee .feuille { fill:#20284f } .nuitee .f2 { fill:#2a3462 } .nuitee .tronc { fill:#1a1d45 } .nuitee .c1 { fill:#1b1e50 } .nuitee .c2 { fill:#20245a } .nuitee .sol { fill:#0b0c28 } .nuitee .trottoir { fill:#171a42 } .nuitee .cadran { fill:#ffe9a8 } .nuitee .plaque { fill:#dfe2f5 } .nuitee .rang { opacity:.2 }
 
+/* Les vraies mairies */
+.brique { fill:#b8604a } .pierre { fill:#fff8ea } .m3 { fill:#ece1cd } .volet { fill:#fff } .volet-bois { fill:#cf7a41 } .bois { fill:#8a4a34 } .porte.bois { fill:#6b3a2c } .porte.claire { fill:#8fb4cf } .bordeaux { fill:#8c2338 } .soubassement { fill:#b9b4ab } .lin { fill:#ead9b4 } .or { fill:#ffcf3f } .etoile { fill:none; stroke:#ffd95a; stroke-width:3; stroke-dasharray:3 3 } .fleur { fill:#d9483b } .lavande { fill:#8d80c9 }
+.facade .croise { stroke-width:6 } .facade .ombre-t { stroke:#c9cde0 } .fer { fill:none; stroke:#1b1e55; stroke-width:4; opacity:.75 } .rive { fill:none; stroke:#fff8ea; stroke-width:20; stroke-linejoin:miter } .rive-t { fill:none; stroke:#6c7698; stroke-width:9 } .tuile { fill:none; stroke:#c65a43; stroke-width:36 } .facade .aiguille { stroke-width:6 } .facade .hampe { stroke-width:4 } .balustre { stroke:#b9a888; stroke-width:5 } .joint { fill:none; stroke:#fff; stroke-width:3; opacity:.6 } .palme { fill:none; stroke:#3d7a57; stroke-width:15; stroke-linecap:round } .reverbere { stroke:#1d5a48; stroke-width:8 } .lampe { fill:#fff }
+.nuitee .brique { fill:#2b2f68 } .nuitee .pierre, .nuitee .volet { fill:#525a9c } .nuitee .m3 { fill:#3c4280 } .nuitee .volet-bois, .nuitee .bois { fill:#262a5e } .nuitee .porte.bois, .nuitee .porte.claire, .nuitee .bordeaux { fill:#1a1d45 } .nuitee .soubassement { fill:#2a2e63 } .nuitee .lin { fill:#525a9c } .nuitee .or, .nuitee .fleur { fill:#6a6fae } .nuitee .lavande { fill:#3d3a7c } .nuitee .ombre-t { stroke:#3c4280 } .nuitee .rive { stroke:#525a9c } .nuitee .rive-t { stroke:#2a2f63 } .nuitee .tuile { stroke:#232755 } .nuitee .balustre { stroke:#2b2f68 } .nuitee .joint { opacity:.12 } .nuitee .palme { stroke:#20284f } .nuitee .reverbere { stroke:#1a1d45 } .nuitee .lampe { fill:#ffe9a8 } .nuitee .bleu { fill:#4a57c4 } .nuitee .blanc { fill:#dfe2f5 } .nuitee .rouge { fill:#a53f3a }
+
 /* Les objets */
 .soleil { fill:#ff9d3c } .rayons { stroke:#ff9d3c; stroke-width:7; stroke-linecap:round } .bulle > path:first-child { fill:#1d7a63 } .coche { fill:none; stroke:#fff; stroke-width:9; stroke-linecap:round; stroke-linejoin:round }
 .d1 { fill:#ffd95a } .d2 { fill:#f6bccb } .d3 { fill:#a9d3f7 } .tranche { stroke:#1b1e55; stroke-width:4; stroke-linecap:round; opacity:.55 } .tasse { fill:#c4412f } .anse { fill:none; stroke:#c4412f; stroke-width:9 } .cafe { fill:#5a3524 } .vapeur { fill:none; stroke:#8f95b8; stroke-width:5; stroke-linecap:round } .ombre-objet { fill:#1b1e55; opacity:.3 }
@@ -68,7 +73,7 @@ details.choix[open] { width:100%; max-width:440px } details.choix summary { list
 .etoiles { fill:#ffd95a } .poignee { fill:none; stroke:#7a3b22; stroke-width:12 } .valise { fill:#d9793f } .sangle { fill:#a34f24 } .boucle { fill:#ffd95a } .etiquette { fill:#fff } .coeur { fill:#c4412f }
 
 @media (max-width:900px) { .moment .dedans, .vrai { grid-template-columns:minmax(0, 1fr) } .scene { order:-1; margin-left:5% } .moment { padding-top:44px } .scene { margin-bottom:30px } .objet { width:min(36%, 190px); left:-7%; bottom:-26px } }
-@media (min-width:901px) { .ouverture .village { margin-top:-70px } }
+@media (min-width:1300px) { .ouverture .village { margin-top:-40px } }
 @media (max-width:640px) { .ouverture::before { top:auto; bottom:150px; right:9vw } }
 @media (max-width:480px) { .dedans { width:calc(100% - 36px) } .bouton, .direct a { width:100%; justify-content:center; text-align:center } .direct li, details.choix, details.choix summary { width:100% } .ecran { border-width:8px 8px 11px } }
 @media (prefers-reduced-motion:no-preference) { .bouton, .direct a { transition:background .15s } .scene:hover .objet { transform:translateY(-6px) rotate(-1.500deg) } .objet { transition:transform .25s } }
