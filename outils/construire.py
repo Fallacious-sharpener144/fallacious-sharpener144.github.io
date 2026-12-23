@@ -9,6 +9,8 @@ CLASSE = {'plein': 'plein-jour'}
 VAGUES = ['M0 60C220 10 420 74 700 44S1180 6 1440 48V90H0z', 'M0 40c260 44 480-30 760 4s420 40 680-8V90H0z', 'M0 56C300 84 520 6 820 26s420 56 620 14V90H0z']
 DEPOT = 'https://github.com/SandrineAnne/'
 O = json.loads((ICI / 'outils.json').read_text('utf-8'))
+BAS = '<svg class="bas-fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5 13l7 7 7-7"/></svg>'
+NBSP = chr(160)
 DEPS = json.loads((ICI / 'departements.json').read_text('utf-8'))
 
 
@@ -34,6 +36,8 @@ def moment(i, o):
     suite = CIEL[O[i + 1]['ciel']] if i + 1 < len(O) else None
     detail = ''.join(f'<p class="detail">{E(o[k])}</p>' for k in ('sansFichier', 'note') if o.get(k))
     horizon = f'<svg class="horizon" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true" style="--suite:{suite}"><path d="{VAGUES[i % 3]}"/></svg>' if suite else ''
+    if suite:
+        p = O[i + 1]; horizon += f'<a class="apres" href="#{p["id"]}"><b>{p["heure"].replace(" ", NBSP)}</b> {E(p["court"])}{BAS}</a>'
     h, m = re.match(r'(\d+) h ?(\d*)', o['heure']).groups()
     return (f'<section class="moment {CLASSE.get(o["ciel"], o["ciel"])}" id="{o["id"]}" aria-labelledby="t-{o["id"]}"><div class="dedans"><div>'
             f'<p class="quand"><time datetime="{int(h):02d}:{m or "00"}">{o["heure"].replace(" ", chr(160))}</time> <span>{E(o["moment"])}</span></p><h2 id="t-{o["id"]}">{E(o["ressenti"])}</h2>'
@@ -42,13 +46,21 @@ def moment(i, o):
 
 
 def direct():
-    li = ''
+    return ''.join(f'<li><a href="{o.get("ouvrir") or o["liens"][0][1]}">{E(o["court"])}</a></li>' for o in O)
+
+
+def jour():
+    """Ce que journee.js raconte à chaque heure : minutes, heure écrite, phrase, ancre, adresse, nom."""
+    L = []
     for o in O:
-        li += f'<li><a href="{o.get("ouvrir") or o["liens"][0][1]}">{E(o["nom"])}</a></li>'
-    return li
+        h, m = re.match(r'(\d+) h ?(\d*)', o['heure']).groups()
+        L.append([int(h) * 60 + int(m or 0), o['heure'].replace(' ', NBSP), html.unescape(E(o['moment'])), o.get('ouvrir') or o['liens'][0][1], o['court']])
+    return json.dumps(L, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 
 
-SCRIPT = "const d=document.getElementById('dep'),l=document.getElementById('dep-lien');if(d&&l){const m=()=>{l.href=d.dataset.base+d.value};d.addEventListener('change',m);m()}"
+NUAGES = ''.join(f'<g class="nuage-c" data-x="{x}" data-v="{v}"><path transform="translate({x} {y}) scale({k})" d="M30 60a28 28 0 0 1 4-55 40 40 0 0 1 74-14 32 32 0 0 1 52 18 26 26 0 0 1 4 51z"/></g>' for x, y, k, v in ((560, 96, .9, 26), (1180, 60, .7, 40), (250, 300, .55, 18), (1420, 210, 1.05, 34)))
+ARC = ''.join(f'<path d="M{800 - r} 900a{r} {r} 0 0 1 {2 * r} 0" style="stroke:{c}"/>' for r, c in ((640, '#e8604c'), (612, '#ff9d3c'), (584, '#ffd95a'), (556, '#5fb58a'), (528, '#4f8fd8'), (500, '#8d80c9')))
+SCRIPT = "const d=document.getElementById('dep'),l=document.getElementById('dep-lien');if(d&&l){const m=()=>{l.href=d.dataset.base+d.value};d.addEventListener('change',m);m()}\n" + (ICI / 'journee.js').read_text('utf-8').replace('__JOUR__', jour())
 css = (ICI / 'page.css').read_text('utf-8'); empreinte = base64.b64encode(hashlib.sha256(SCRIPT.encode()).digest()).decode()
 page = f'''<!DOCTYPE html>
 <html lang="fr">
@@ -67,8 +79,20 @@ page = f'''<!DOCTYPE html>
 </head>
 <body>
 <a class="saut" href="#achat-juste">Aller aux outils</a>
-<header class="ouverture"><div class="dedans"><h1>Une journée à la mairie, en plus tranquille.</h1><p class="chapo">Des outils gratuits pour les communes et les intercommunalités. Un clic les ouvre.</p>
-<nav class="direct" aria-labelledby="t-direct"><h2 id="t-direct">Ouvrir directement</h2><ul>{direct()}</ul></nav></div>{village('jour')}</header>
+<header class="ouverture" id="journee">
+<svg class="arc-en-ciel" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">{ARC}</svg>
+<div class="soleil" aria-hidden="true"><i class="crateres"></i></div>
+<svg class="nuages" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMin slice" aria-hidden="true">{NUAGES}</svg>
+<svg class="gros-nuage" viewBox="-20 -60 240 130" aria-hidden="true"><path d="M30 60a28 28 0 0 1 4-55 40 40 0 0 1 74-14 32 32 0 0 1 52 18 26 26 0 0 1 4 51z"/></svg>
+<div class="rue">{village('jour')}{village('nuitee')}</div>
+<canvas class="ciel-vivant" aria-hidden="true"></canvas><div class="teinte"></div>
+<input class="cache heure-jour" type="range" min="0" max="{len(O) - 1}" step="1" value="0" aria-label="L’heure de la journée" hidden>
+<div class="heure" aria-hidden="true"><b>{O[0]["heure"].replace(" ", NBSP)}</b><span class="astuce" hidden>Faites glisser le soleil</span></div>
+<div class="titre-jour dedans"><h1>Une journée à la mairie, en plus tranquille.</h1><p class="chapo">Des outils gratuits pour les communes et les intercommunalités.</p></div>
+<div class="recit"><div class="dedans"><p class="phrase">{E(O[0]["moment"])}</p><p class="gestes-jour"><a class="suivre" href="#{O[0]["id"]}">Suivre la journée{BAS}</a> <a class="ouvrir" href="{O[0]["ouvrir"]}">Ouvrir {E("« " + O[0]["court"] + " »")}</a></p></div></div>
+<button class="lecture" type="button" hidden>Pause</button>
+</header>
+<nav class="direct" aria-labelledby="t-direct"><div class="dedans"><h2 id="t-direct">Ouvrir directement</h2><ul>{direct()}</ul></div></nav>
 <main>
 {chr(10).join(moment(i, o) for i, o in enumerate(O))}
 <section class="fin-journee" aria-labelledby="t-vrai"><div class="dedans vrai"><div><h2 id="t-vrai">Des premières versions, à tester, à critiquer, à améliorer.</h2>
