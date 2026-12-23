@@ -43,6 +43,7 @@ details.choix[open] { width:100%; max-width:440px } details.choix summary { list
 /* Les heures */
 .matin { --fond:#ffd95a; --texte:#1b1e55; --marque:#1b1e55; --plein:#1b1e55; --surplein:#fff }
 .clair { --fond:#d3ecdf; --texte:#123c35; --marque:#1d7a63; --plein:#123c35; --surplein:#fff }
+.midi { --fond:#c3e1fa; --texte:#14305c; --marque:#1f7a4d; --plein:#14305c; --surplein:#fff }
 .plein-jour { --fond:#2d3aa6; --texte:#fff; --marque:#ffd95a; --plein:#ffd95a; --surplein:#1b1e55 }
 .orage { --fond:#4b5478; --texte:#fff; --marque:#a9d3f7; --plein:#fff; --surplein:#2c3350 }
 .soir { --fond:#f8b69f; --texte:#4a1230; --marque:#c4412f; --plein:#4a1230; --surplein:#fff }
@@ -68,6 +69,7 @@ details.choix[open] { width:100%; max-width:440px } details.choix summary { list
 /* Les objets */
 .soleil { fill:#ff9d3c } .rayons { stroke:#ff9d3c; stroke-width:7; stroke-linecap:round } .bulle > path:first-child { fill:#1d7a63 } .coche { fill:none; stroke:#fff; stroke-width:9; stroke-linecap:round; stroke-linejoin:round }
 .d1 { fill:#ffd95a } .d2 { fill:#f6bccb } .d3 { fill:#a9d3f7 } .tranche { stroke:#1b1e55; stroke-width:4; stroke-linecap:round; opacity:.55 } .tasse { fill:#c4412f } .anse { fill:none; stroke:#c4412f; stroke-width:9 } .cafe { fill:#5a3524 } .vapeur { fill:none; stroke:#8f95b8; stroke-width:5; stroke-linecap:round } .ombre-objet { fill:#1b1e55; opacity:.3 }
+.f-papier { fill:#fff } .f-tete { fill:#1f7a4d } .f-grille { fill:none; stroke:#c3cfe0; stroke-width:3 } .f-jaune { fill:#ffe270 } .f-rouge { fill:#f4a19a } .f-vert { fill:#a9dcbf } .f-mot { font:800 15px Figtree, sans-serif; fill:#fff } .f-note { fill:#ffd95a } .f-quoi { font:800 46px Figtree, sans-serif; fill:#1b1e55 }
 .nuage { fill:#2c3350 } .goutte { stroke:#a9d3f7; stroke-width:6; stroke-linecap:round } .hampe2 { fill:none; stroke:#f3e3c7; stroke-width:9; stroke-linecap:round } .a { fill:#ffd95a } .b { fill:#ff9d3c } .pointe { stroke:#f3e3c7; stroke-width:8; stroke-linecap:round }
 .peau { fill:#f0c39c } .peau2 { fill:#a9693f } .gris { fill:#dfe2f5 } .brun { fill:#3a2320 } .roux { fill:#8a3b1e } .h1 { fill:#6c4a9c } .h2 { fill:#1d7a63 } .h3 { fill:#ffd95a } .h4 { fill:#2d3aa6 } .canne { fill:none; stroke:#5a3524; stroke-width:6; stroke-linecap:round } .bras1 { stroke:#5b3d87; stroke-width:12; stroke-linecap:round } .bras2 { stroke:#17654f; stroke-width:12; stroke-linecap:round } .roue { fill:none; stroke:#1b1e55; stroke-width:6 } .r2 { stroke-width:5 } .moyeu { fill:#1b1e55 } .dossier-f { fill:none; stroke:#1b1e55; stroke-width:6; stroke-linecap:round; stroke-linejoin:round }
 .etoiles { fill:#ffd95a } .poignee { fill:none; stroke:#7a3b22; stroke-width:12 } .valise { fill:#d9793f } .sangle { fill:#a34f24 } .boucle { fill:#ffd95a } .etiquette { fill:#fff } .coeur { fill:#c4412f }

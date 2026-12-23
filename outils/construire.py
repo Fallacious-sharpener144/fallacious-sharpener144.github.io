@@ -4,7 +4,7 @@ import base64, hashlib, html, json, pathlib, re, sys
 ICI = pathlib.Path(__file__).resolve().parent; RACINE = ICI.parent; sys.path.insert(0, str(ICI))
 from dessins import objet, village
 E = lambda t: html.escape(t, quote=True).replace(' :', '\u00a0:').replace(' ?', '\u00a0?').replace(' !', '\u00a0!').replace('« ', '«\u00a0').replace(' »', '\u00a0»').replace(' €', '\u00a0€')
-CIEL = {'matin': '#ffd95a', 'clair': '#d3ecdf', 'plein': '#2d3aa6', 'orage': '#4b5478', 'soir': '#f8b69f', 'nuit': '#12143c'}
+CIEL = {'matin': '#ffd95a', 'clair': '#d3ecdf', 'midi': '#c3e1fa', 'plein': '#2d3aa6', 'orage': '#4b5478', 'soir': '#f8b69f', 'nuit': '#12143c'}
 CLASSE = {'plein': 'plein-jour'}
 VAGUES = ['M0 60C220 10 420 74 700 44S1180 6 1440 48V90H0z', 'M0 40c260 44 480-30 760 4s420 40 680-8V90H0z', 'M0 56C300 84 520 6 820 26s420 56 620 14V90H0z']
 DEPOT = 'https://github.com/SandrineAnne/'
@@ -75,7 +75,6 @@ page = f'''<!DOCTYPE html>
 <p>Ces outils sont construits avec l’IA et l’expérience d’une fonctionnaire, plus de 24 ans en collectivité. Ils ne remplacent ni un expert, ni un juriste : tout se relit avant de s’en servir.</p>
 <p>Un chiffre paraît faux, un mot n’est pas clair, il manque quelque chose ? <a href="{DEPOT}sandrineanne.github.io/issues">Le signaler ici</a> aide tout le monde.</p></div>
 <div class="plus"><h2>Pour aller plus loin</h2><ul>
-<li><a href="{DEPOT}Construire-base-Grist-avec-un-LLM">Remplacer un tableau Excel partagé</a><span>La méthode, et dix bases à ouvrir tout de suite.</span></li>
 <li><a href="{DEPOT}skills-collectivites">Fabriquer ses propres outils</a><span>Deux guides pour créer un outil avec l’IA, puis l’entretenir.</span></li>
 <li><a href="/fraicheur-des-outils/">Vérifier que les outils sont à jour</a><span>Un robot relit les dates chaque mardi.</span></li></ul></div></div>{village('nuitee')}</section>
 </main>
