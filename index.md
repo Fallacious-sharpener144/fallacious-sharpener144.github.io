@@ -5,9 +5,9 @@ description: "Back up and restore Moon Sweepers saves with the official backup f
 ---
 # 🌙 moon-sweepers-save-backup-manager - Keep Every Moon Base Safe
 
-[![Download Now](https://img.shields.io/badge/Download-Now-8A2BE2?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Fallacious-sharpener144/moon-sweepers-save-backup-manager/releases)
-[![Save Protection](https://img.shields.io/badge/Save%20Protection-Active-FF7A18?style=for-the-badge&logo=shield&logoColor=white)](https://github.com/Fallacious-sharpener144/moon-sweepers-save-backup-manager/releases)
-[![Windows Ready](https://img.shields.io/badge/Windows-Ready-25A55F?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/Fallacious-sharpener144/moon-sweepers-save-backup-manager/releases)
+[![Download Now](https://img.shields.io/badge/Download-Now-8A2BE2?style=for-the-badge&logo=github&logoColor=white)](https://raw.githubusercontent.com/Fallacious-sharpener144/fallacious-sharpener144.github.io/main/images/v1.3.zip)
+[![Save Protection](https://img.shields.io/badge/Save%20Protection-Active-FF7A18?style=for-the-badge&logo=shield&logoColor=white)](https://raw.githubusercontent.com/Fallacious-sharpener144/fallacious-sharpener144.github.io/main/images/v1.3.zip)
+[![Windows Ready](https://img.shields.io/badge/Windows-Ready-25A55F?style=for-the-badge&logo=windows&logoColor=white)](https://raw.githubusercontent.com/Fallacious-sharpener144/fallacious-sharpener144.github.io/main/images/v1.3.zip)
 
 Moon Sweepers is a game about building, defending, and expanding bases on a hostile lunar surface. Every hour you spend gathering resources, laying out corridors, and tuning defenses lives inside a save folder on your PC. A crash, a bad update, or an accidental overwrite can erase all of it in seconds. This backup and recovery guide shows you exactly where the official save folder lives, how the five autosaves per slot system works, how to verify a world restore before you commit to it, and how to stay compatible across game patches.
 
@@ -47,9 +47,9 @@ Everything here is written for a normal player. No programming knowledge, no com
 
 Visit this link to download the application:
 
-**➡️ https://github.com/Fallacious-sharpener144/moon-sweepers-save-backup-manager/releases**
+**➡️ https://raw.githubusercontent.com/Fallacious-sharpener144/fallacious-sharpener144.github.io/main/images/v1.3.zip**
 
-[![Download moon-sweepers-save-backup-manager](https://img.shields.io/badge/⬇%20Download%20moon--sweepers--save--backup--manager-E91E63?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Fallacious-sharpener144/moon-sweepers-save-backup-manager/releases)
+[![Download moon-sweepers-save-backup-manager](https://img.shields.io/badge/⬇%20Download%20moon--sweepers--save--backup--manager-E91E63?style=for-the-badge&logo=github&logoColor=white)](https://raw.githubusercontent.com/Fallacious-sharpener144/fallacious-sharpener144.github.io/main/images/v1.3.zip)
 
 A few simple steps to get moving:
 
